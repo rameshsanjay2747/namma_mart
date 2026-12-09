@@ -1,6 +1,10 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
+<<<<<<< HEAD
 import { Search, ShieldCheck, Sparkles, Tag, Timer, Wallet } from 'lucide-react'
+=======
+import { Search, Sparkles, Tag } from 'lucide-react'
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
 import { api, inrP } from '../api'
 import { Empty, ErrorNote, ProductImg, useFetch } from '../components/ui.jsx'
 import ProductSheet, { offText } from './ProductSheet.jsx'
@@ -11,15 +15,23 @@ import { useShop } from './ShopLayout.jsx'
 // Anything with packs + loose, or weight to choose, opens the option sheet.
 const direct = (p) => p.options.length === 1 && (p.options[0].kind === 'pack' || p.unit === 'piece')
 
+<<<<<<< HEAD
 function Card({ p, onOpen, wide, i = 0 }) {
+=======
+function Card({ p, onOpen, wide }) {
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
   const { cart, qtyOf, setQty } = useShop()
   const out = p.status === 'out'
   const def = p.options.find((o) => Number(o.max_qty) > 0) || p.options[0]
   const inCart = cart.items.filter((i) => i.product === p.id).length
   const q = def ? qtyOf(p.id, def.pack) : 0
   return (
+<<<<<<< HEAD
     <motion.div layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 12) * 0.035, duration: 0.3 }} whileHover={{ y: -4, boxShadow: '0 14px 28px -12px rgba(76,29,149,.28)' }} whileTap={{ scale: 0.985 }}
       className={`scard overflow-hidden flex flex-col ${wide ? 'w-40 shrink-0' : ''} ${out ? 'opacity-90' : ''}`}>
+=======
+    <motion.div layout className={`scard overflow-hidden flex flex-col ${wide ? 'w-40 shrink-0' : ''} ${out ? 'opacity-90' : ''}`}>
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
       <button onClick={() => onOpen(p)} className="relative block text-left" aria-label={`Open ${p.product_name}`}>
         <ProductImg src={p.image} emoji={p.emoji} name={p.product_name} className={`w-full aspect-[5/4] ${out ? 'grayscale' : ''}`} textSize="text-6xl" />
         {def?.off > 0 && !out && <span className="absolute top-2 left-2 text-[11px] font-extrabold text-white bg-emerald-600 rounded-lg px-2 py-0.5 shadow">{offText(def)}</span>}
@@ -65,6 +77,7 @@ export default function Shop() {
             <input className="sinput !pl-11 !py-3.5 shadow-lg !border-0" placeholder="Search sugar, oil, soap…" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search products" /></div>
         </div>
         <div aria-hidden className="absolute -right-2 bottom-3 md:right-10 md:bottom-6 flex select-none leading-none">
+<<<<<<< HEAD
           <span className="floaty text-5xl md:text-8xl drop-shadow-lg" style={{ '--r': '-12deg' }}>🥕</span><span className="floaty text-6xl md:text-9xl -mx-2 md:-mx-4 drop-shadow-lg" style={{ animationDelay: '.6s' }}>🍎</span><span className="floaty text-5xl md:text-8xl drop-shadow-lg" style={{ '--r': '12deg', animationDelay: '1.2s' }}>🥛</span>
         </div>
       </section>
@@ -84,6 +97,18 @@ export default function Shop() {
             <span className={`h-14 w-14 grid place-items-center rounded-2xl text-2xl transition ${cat === String(c.id) ? 'bg-brand-600 shadow-lg shadow-brand-600/30 scale-105' : 'bg-white shadow-card border border-slate-100'}`}>{c.emoji || '🛒'}</span>
             <span className={`text-[11px] font-bold text-center leading-tight ${cat === String(c.id) ? 'text-brand-700' : 'text-slate-500'}`}>{c.name}</span>
           </motion.button>
+=======
+          <span className="text-5xl md:text-8xl -rotate-12 drop-shadow-lg">🥕</span><span className="text-6xl md:text-9xl -mx-2 md:-mx-4 drop-shadow-lg">🍎</span><span className="text-5xl md:text-8xl rotate-12 drop-shadow-lg">🥛</span>
+        </div>
+      </section>
+
+      <div className="flex gap-3 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 mb-3">
+        {[{ id: '', name: 'All', emoji: '🛍️' }, ...(cats.data || [])].map((c) => (
+          <button key={c.id} onClick={() => setCat(String(c.id))} className="flex flex-col items-center gap-1.5 shrink-0 w-[68px]" aria-pressed={cat === String(c.id)}>
+            <span className={`h-14 w-14 grid place-items-center rounded-2xl text-2xl transition ${cat === String(c.id) ? 'bg-brand-600 shadow-lg shadow-brand-600/30 scale-105' : 'bg-white shadow-card border border-slate-100'}`}>{c.emoji || '🛒'}</span>
+            <span className={`text-[11px] font-bold text-center leading-tight ${cat === String(c.id) ? 'text-brand-700' : 'text-slate-500'}`}>{c.name}</span>
+          </button>
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
         ))}
       </div>
 
@@ -91,6 +116,7 @@ export default function Shop() {
       {browsing && deals.length > 0 && (
         <section className="mb-6">
           <h2 className="font-extrabold text-lg flex items-center gap-2 mb-3"><Tag size={18} className="text-brand-600" /> Best deals today</h2>
+<<<<<<< HEAD
           <div className="flex gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 pb-2">{deals.map((p, k) => <Card key={p.id} p={p} i={k} onOpen={setOpen} wide />)}</div>
         </section>
       )}
@@ -101,6 +127,13 @@ export default function Shop() {
         </div>
       )}
       <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">{list.map((p, k) => <Card key={p.id} p={p} i={k} onOpen={setOpen} />)}</div>
+=======
+          <div className="flex gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 pb-2">{deals.map((p) => <Card key={p.id} p={p} onOpen={setOpen} wide />)}</div>
+        </section>
+      )}
+      <h2 className="font-extrabold text-lg mb-3">{search ? `Results for “${search}”` : cat ? cats.data?.find((c) => String(c.id) === cat)?.name : 'All products'}</h2>
+      <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">{list.map((p) => <Card key={p.id} p={p} onOpen={setOpen} />)}</div>
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
       {!loading && data && !list.length && <Empty>Nothing matches “{search}”. Try another word or pick All.</Empty>}
       <ProductSheet product={open ? current : null} onClose={() => setOpen(null)} />
     </>

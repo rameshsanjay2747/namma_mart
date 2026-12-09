@@ -1,7 +1,11 @@
 import { useMemo, useState } from 'react'
 import { PackageCheck, Pencil, Store, Trash2 } from 'lucide-react'
 import { addDays, api, fmtDate, inrFull, perUnit, todayISO } from '../api'
+<<<<<<< HEAD
 import { Badge, Empty, ErrorNote, Modal, PageHead, ProductImg, useFetch } from '../components/ui.jsx'
+=======
+import { Badge, Empty, ErrorNote, Modal, PageHead, useFetch } from '../components/ui.jsx'
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
 import SearchBox, { matches } from '../components/SearchBox.jsx'
 import DateField from '../components/DateField.jsx'
 
@@ -72,11 +76,18 @@ export default function SellingProducts() {
 
       {tab === 'ready' && (
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+<<<<<<< HEAD
           {ready.map((x, i) => (
             <div key={x.id} className="glass lift p-4 space-y-3 fade-up" style={{ animationDelay: `${Math.min(i, 8) * 45}ms` }}>
               <div className="flex justify-between gap-2">
                 <ProductImg src={x.image} emoji={x.emoji} name={x.product_name} className="h-12 w-12 rounded-xl shrink-0" textSize="text-xl" />
                 <div className="min-w-0 flex-1"><p className="font-medium truncate">{x.product_name}</p><p className="text-xs text-slate-400">{x.category} · {x.pool}</p></div>
+=======
+          {ready.map((x) => (
+            <div key={x.id} className="glass p-4 space-y-3">
+              <div className="flex justify-between gap-2">
+                <div className="min-w-0"><p className="font-medium truncate">{x.product_name}</p><p className="text-xs text-slate-400">{x.category} · {x.pool}</p></div>
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
                 <Badge kind="pending">{x.can_list} {x.is_pack ? 'packets' : perUnit(x.unit)} to add</Badge>
               </div>
               <div className="grid grid-cols-2 gap-2 text-sm">
@@ -98,7 +109,11 @@ export default function SellingProducts() {
             <tbody>
               {onSale.map((x) => (
                 <tr key={x.id} className="border-b border-white/5">
+<<<<<<< HEAD
                   <td className="td font-medium"><span className="inline-flex items-center gap-2"><ProductImg src={x.image} emoji={x.emoji} name={x.product_name} className="h-9 w-9 rounded-lg" textSize="text-base" />{x.product_name}</span>{x.is_low && <span className="ml-2"><Badge kind="cancelled">Low stock</Badge></span>}</td>
+=======
+                  <td className="td font-medium">{x.product_name}{x.is_low && <span className="ml-2"><Badge kind="cancelled">Low stock</Badge></span>}</td>
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
                   <td className="td text-slate-400">{x.pool}</td>
                   <td className="td">{x.on_sale} <span className="text-slate-500">/ {x.received}</span></td>
                   <td className="td">{inrFull(x.mrp)}</td><td className="td">{inrFull(x.price)}</td><td className="td">{inrFull(x.online_price ?? x.price)}</td>

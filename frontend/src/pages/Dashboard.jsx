@@ -1,13 +1,17 @@
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+<<<<<<< HEAD
 import { ArrowUpRight } from 'lucide-react'
+=======
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
 import { AlertTriangle, CalendarClock, Clock, IndianRupee, PiggyBank, ShoppingBag } from 'lucide-react'
 import { api, inr } from '../api'
 import { useAuth } from '../auth.jsx'
 import { Badge, CountUp, Empty, ErrorNote, ExpiryBadge, PageHead, ProductImg, useFetch } from '../components/ui.jsx'
 import { fmtDate } from '../api'
 
+<<<<<<< HEAD
 const Stat = ({ icon: Icon, label, value, prefix, i, to, alert }) => {
   const body = (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }} whileHover={to ? { y: -4 } : undefined} whileTap={to ? { scale: 0.98 } : undefined}
@@ -20,6 +24,14 @@ const Stat = ({ icon: Icon, label, value, prefix, i, to, alert }) => {
   )
   return to ? <Link to={to} aria-label={`${label}: ${value}. Open list`} className="block">{body}</Link> : body
 }
+=======
+const Stat = ({ icon: Icon, label, value, prefix, i }) => (
+  <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }} className="glass p-5">
+    <div className="flex items-center justify-between text-slate-400 text-sm"><span>{label}</span><Icon size={18} className="text-neon" /></div>
+    <p className="text-2xl md:text-3xl font-semibold mt-2 md:mt-3"><CountUp value={value} prefix={prefix} /></p>
+  </motion.div>
+)
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
 
 export default function Dashboard() {
   const { user, isAdmin } = useAuth()
@@ -30,8 +42,13 @@ export default function Dashboard() {
   const stats = [
     { icon: IndianRupee, label: "Today's sales", value: d.today_sales, prefix: '₹' },
     { icon: ShoppingBag, label: "Today's orders", value: d.today_orders },
+<<<<<<< HEAD
     { icon: Clock, label: 'Waiting for confirmation', value: d.pending_orders, to: isAdmin ? '/admin/orders?status=pending' : undefined, alert: d.pending_orders > 0 },
     { icon: AlertTriangle, label: 'Low-stock items', value: d.low_stock_count, to: `${isAdmin ? '/admin' : '/staff'}/low-stock`, alert: d.low_stock_count > 0 },
+=======
+    { icon: Clock, label: 'Waiting for confirmation', value: d.pending_orders },
+    { icon: AlertTriangle, label: 'Low-stock items', value: d.low_stock_count },
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
     { icon: PiggyBank, label: 'Saved for customers today', value: d.savings_today, prefix: '₹' },
   ]
   if (isAdmin) stats.splice(1, 0, { icon: IndianRupee, label: 'This month', value: d.month_sales, prefix: '₹' })
@@ -102,7 +119,11 @@ export default function Dashboard() {
 
       <div className="grid gap-4 lg:grid-cols-3 mt-4">
         <div className="glass p-5">
+<<<<<<< HEAD
           <div className="flex items-center justify-between mb-3"><h2 className="font-medium">Running low</h2><Link to={`${isAdmin ? '/admin' : '/staff'}/low-stock`} className="btn-ghost !py-1 text-xs">See all</Link></div>
+=======
+          <h2 className="font-medium mb-3">Running low</h2>
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
           {d.low_stock.length ? d.low_stock.map((p) => (
             <div key={p.id} className="flex justify-between text-sm py-2 border-b border-white/5">
               <span>{p.name}</span><span className={Number(p.stock) <= 0 ? 'text-red-300' : 'text-amber-300'}>{Number(p.stock) <= 0 ? 'Out of stock' : `${p.stock_text} left`}</span>

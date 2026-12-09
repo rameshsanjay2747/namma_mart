@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+<<<<<<< HEAD
 import { LayoutDashboard, Package, ShoppingBag, Users, UserCog, LogOut, Leaf, ScanLine, Truck, CalendarClock, Wallet, Store, AlertTriangle, Menu, X, Settings as Cog } from 'lucide-react'
+=======
+import { LayoutDashboard, Package, ShoppingBag, Users, UserCog, LogOut, Leaf, ScanLine, Truck, CalendarClock, Wallet, Store, Menu, X, Settings as Cog } from 'lucide-react'
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
 import { useAuth } from '../auth.jsx'
 
 const links = [
@@ -11,7 +15,10 @@ const links = [
   { to: '/products', label: 'Our products', icon: Package, roles: ['admin', 'cashier'] },
   { to: '/purchases', label: 'Purchases & vendors', icon: Truck, roles: ['admin'] },
   { to: '/selling', label: 'Selling products', icon: Store, roles: ['admin'] },
+<<<<<<< HEAD
   { to: '/low-stock', label: 'Low stock', icon: AlertTriangle, roles: ['admin', 'cashier'] },
+=======
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
   { to: '/expiry', label: 'Expiry alerts', icon: CalendarClock, roles: ['admin', 'cashier'] },
   { to: '/customers', label: 'Customers', icon: Users, roles: ['admin', 'cashier'] },
   { to: '/finance', label: 'Income & expense', icon: Wallet, roles: ['admin'] },

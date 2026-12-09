@@ -1,4 +1,5 @@
 import { useState } from 'react'
+<<<<<<< HEAD
 import { ImagePlus, Pencil, Plus, Tags, Trash2, X } from 'lucide-react'
 import { api } from '../api'
 import { useAuth } from '../auth.jsx'
@@ -27,6 +28,16 @@ function ImagePick({ file, current, onFile, onRemove, label = 'Product photo' })
   )
 }
 
+=======
+import { Pencil, Plus, Tags, Trash2 } from 'lucide-react'
+import { api } from '../api'
+import { useAuth } from '../auth.jsx'
+import SearchBox, { matches } from '../components/SearchBox.jsx'
+import { Badge, Empty, ErrorNote, Modal, PageHead, useFetch } from '../components/ui.jsx'
+
+// Step 1 of the flow: only the catalogue. Category + product NAME. No price, no stock, no unit here.
+// Price, stock and expiry come later: Purchases -> Selling products.
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
 export default function Products() {
   const { isAdmin } = useAuth()
   const cats = useFetch(() => api('/categories/'))
@@ -35,7 +46,10 @@ export default function Products() {
   const [err, setErr] = useState('')
   const [catForm, setCatForm] = useState(null)
   const [name, setName] = useState('')
+<<<<<<< HEAD
   const [img, setImg] = useState(null)
+=======
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
   const [q, setQ] = useState('')
   const [edit, setEdit] = useState(null) // { id, name, category }
 
@@ -54,6 +68,7 @@ export default function Products() {
   const addProduct = async (e) => {
     e.preventDefault(); setErr('')
     if (!cat) return setErr('Select a category first.')
+<<<<<<< HEAD
     const fd = new FormData()
     fd.append('product_name', name.trim()); fd.append('category', cat); fd.append('loose_enabled', 'true')  // form posts treat a missing checkbox as false
     if (img) fd.append('image', img)
@@ -66,6 +81,13 @@ export default function Products() {
     if (edit.file) fd.append('image', edit.file)
     else if (edit.remove) fd.append('remove_image', 'true')
     try { await api(`/products/${edit.id}/`, { method: 'PATCH', body: fd }); setEdit(null); prods.reload(); cats.reload() } catch (x) { setErr(x.message) }
+=======
+    try { await api('/products/', { method: 'POST', body: { product_name: name.trim(), category: cat } }); setName(''); prods.reload(); cats.reload() } catch (x) { setErr(x.message) }
+  }
+  const saveEdit = async (e) => {
+    e.preventDefault(); setErr('')
+    try { await api(`/products/${edit.id}/`, { method: 'PATCH', body: { product_name: edit.name.trim(), category: edit.category } }); setEdit(null); prods.reload(); cats.reload() } catch (x) { setErr(x.message) }
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
   }
   const delProduct = async (p) => {
     if (!confirm(`Remove ${p.product_name}?`)) return
@@ -94,12 +116,18 @@ export default function Products() {
 
         <div className="space-y-4">
           {isAdmin && (
+<<<<<<< HEAD
             <form onSubmit={addProduct} className="glass p-4 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
               <div className="space-y-3">
                 <div><label className="label" htmlFor="pname">New product in {current ? `“${current.category_name}”` : 'selected category'}</label>
                   <input id="pname" className="input" required placeholder="e.g. Good Day, Milky Bikis, Coconut Oil" value={name} onChange={(e) => setName(e.target.value)} /></div>
                 <ImagePick file={img} onFile={setImg} onRemove={() => setImg(null)} />
               </div>
+=======
+            <form onSubmit={addProduct} className="glass p-4 flex flex-col sm:flex-row gap-3 sm:items-end">
+              <div className="flex-1"><label className="label" htmlFor="pname">New product in {current ? `“${current.category_name}”` : 'selected category'}</label>
+                <input id="pname" className="input" required placeholder="e.g. Good Day, Milky Bikis, Coconut Oil" value={name} onChange={(e) => setName(e.target.value)} /></div>
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
               <button className="btn-primary" disabled={!cat}><Plus size={16} /> Add product</button>
             </form>
           )}
@@ -111,11 +139,19 @@ export default function Products() {
               <thead><tr className="border-b border-white/10"><th className="th">Product</th><th className="th">Category</th><th className="th">Status</th>{isAdmin && <th className="th" />}</tr></thead>
               <tbody>
                 {list.map((p) => (
+<<<<<<< HEAD
                   <tr key={p.id} className="border-b border-white/5 hover:bg-white/[0.03] transition">
                     <td className="td"><div className="flex items-center gap-3"><ProductImg src={p.image} emoji={p.emoji} name={p.product_name} className="h-11 w-11 rounded-xl shrink-0" textSize="text-xl" /><span className="font-medium">{p.product_name}</span></div></td>
                     <td className="td text-slate-400">{p.emoji} {p.category_name}</td>
                     <td className="td">{p.is_listed ? <Badge kind="delivered">On sale · {p.sellable_text}</Badge> : Number(p.stock) > 0 ? <Badge kind="pending">Purchased, not on sale yet</Badge> : <span className="text-xs text-slate-500">Not purchased yet</span>}</td>
                     {isAdmin && <td className="td text-right whitespace-nowrap"><button className="btn-ghost !p-2 mr-1" aria-label={`Edit ${p.product_name}`} onClick={() => { setErr(''); setEdit({ id: p.id, name: p.product_name, category: p.category, image: p.image, file: null, remove: false }) }}><Pencil size={14} /></button><button className="btn-danger !p-2" aria-label={`Remove ${p.product_name}`} onClick={() => delProduct(p)}><Trash2 size={14} /></button></td>}
+=======
+                  <tr key={p.id} className="border-b border-white/5">
+                    <td className="td font-medium">{p.product_name}</td>
+                    <td className="td text-slate-400">{p.emoji} {p.category_name}</td>
+                    <td className="td">{p.is_listed ? <Badge kind="delivered">On sale · {p.sellable_text}</Badge> : Number(p.stock) > 0 ? <Badge kind="pending">Purchased, not on sale yet</Badge> : <span className="text-xs text-slate-500">Not purchased yet</span>}</td>
+                    {isAdmin && <td className="td text-right whitespace-nowrap"><button className="btn-ghost !p-2 mr-1" aria-label={`Edit ${p.product_name}`} onClick={() => { setErr(''); setEdit({ id: p.id, name: p.product_name, category: p.category }) }}><Pencil size={14} /></button><button className="btn-danger !p-2" aria-label={`Remove ${p.product_name}`} onClick={() => delProduct(p)}><Trash2 size={14} /></button></td>}
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
                   </tr>
                 ))}
               </tbody>
@@ -132,7 +168,10 @@ export default function Products() {
             <div><label className="label" htmlFor="en">Product name</label><input id="en" className="input" required value={edit.name} onChange={(e) => setEdit({ ...edit, name: e.target.value })} /></div>
             <div><label className="label" htmlFor="ec">Category</label>
               <select id="ec" className="input" value={edit.category} onChange={(e) => setEdit({ ...edit, category: e.target.value })}>{cats.data?.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.category_name}</option>)}</select></div>
+<<<<<<< HEAD
             <ImagePick file={edit.file} current={edit.remove ? null : edit.image} onFile={(f) => setEdit({ ...edit, file: f, remove: false })} onRemove={() => setEdit({ ...edit, file: null, remove: true })} />
+=======
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
             <button className="btn-primary w-full">Save changes</button>
           </form>
         )}

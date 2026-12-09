@@ -28,7 +28,11 @@ def row(b):
     size = k.size if k else Decimal("1")
     target = k or p
     return {
+<<<<<<< HEAD
         "id": b.id, "product": p.id, "product_name": p.product_name, "image": p.image.url if p.image else None, "emoji": p.category.emoji, "category": p.category.category_name, "unit": p.unit,
+=======
+        "id": b.id, "product": p.id, "product_name": p.product_name, "category": p.category.category_name, "unit": p.unit,
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
         "pack": k.id if k else None, "is_pack": bool(k), "pool": k.label if k else f"Loose ({p.unit})", "size": size,
         "received": _n(b.received / size), "remaining": _n(b.remaining / size), "on_sale": _n(b.on_sale / size),
         "can_list": _n((b.remaining - b.on_sale) / size), "per": "packet" if k else p.unit,

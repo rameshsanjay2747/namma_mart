@@ -10,7 +10,10 @@ import Staff from './pages/Staff.jsx'
 import Pos from './pages/Pos.jsx'
 import Purchases from './pages/Purchases.jsx'
 import SellingProducts from './pages/SellingProducts.jsx'
+<<<<<<< HEAD
 import LowStock from './pages/LowStock.jsx'
+=======
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
 import Expiry from './pages/Expiry.jsx'
 import Settings from './pages/Settings.jsx'
 import Finance from './pages/Finance.jsx'
@@ -63,7 +66,10 @@ export default function App() {
         <Route path="purchases" element={<Purchases />} />
         <Route path="selling" element={<SellingProducts />} />
         <Route path="customers" element={<Customers />} />
+<<<<<<< HEAD
         <Route path="low-stock" element={<LowStock />} />
+=======
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
         <Route path="expiry" element={<Expiry />} />
         <Route path="staff" element={<Staff />} />
         <Route path="finance" element={<Finance />} />
@@ -75,7 +81,10 @@ export default function App() {
         <Route path="pos" element={<Only staff={['cashier']}><Pos /></Only>} />
         <Route path="orders" element={<Only staff={['delivery']}><Orders /></Only>} />
         <Route path="products" element={<Only staff={['cashier']}><Products /></Only>} />
+<<<<<<< HEAD
         <Route path="low-stock" element={<Only staff={['cashier']}><LowStock /></Only>} />
+=======
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
         <Route path="expiry" element={<Only staff={['cashier']}><Expiry /></Only>} />
         <Route path="customers" element={<Only staff={['cashier']}><Customers /></Only>} />
       </Route>

@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { MapPin, Printer, Search } from 'lucide-react'
+<<<<<<< HEAD
 import { useSearchParams } from 'react-router-dom'
+=======
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
 import { api, inr, inrFull, payName } from '../api'
 import { useAuth } from '../auth.jsx'
 import { Badge, Empty, ErrorNote, Modal, PageHead, useFetch } from '../components/ui.jsx'
@@ -12,8 +15,12 @@ const label = (s) => s.replaceAll('_', ' ')
 
 export default function Orders() {
   const { isAdmin } = useAuth()
+<<<<<<< HEAD
   const [sp] = useSearchParams()
   const [status, setStatus] = useState(sp.get('status') || '')  // dashboard "Waiting for confirmation" opens this page with status=pending
+=======
+  const [status, setStatus] = useState('')
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
   const [search, setSearch] = useState('')
   const [open, setOpen] = useState(null)
   const [err, setErr] = useState('')

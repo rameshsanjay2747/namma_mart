@@ -21,6 +21,7 @@ body::before {
   .td { @apply px-4 py-3 text-sm; }
 }
 html { -webkit-text-size-adjust: 100%; }
+<<<<<<< HEAD
 /* motion helpers */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-12px) rotate(var(--r, 0deg)); } }
@@ -32,6 +33,8 @@ html { -webkit-text-size-adjust: 100%; }
 .lift:hover { transform: translateY(-3px); box-shadow: 0 12px 30px -12px rgba(124,58,237,.45); border-color: rgba(167,139,250,.35); }
 .shimmer { background: linear-gradient(90deg, #eef0f4 0, #f8f9fb 120px, #eef0f4 240px); background-size: 480px 100%; animation: shimmer 1.2s linear infinite; }
 .pulse-ring { animation: pulseRing 1.6s ease-out infinite; }
+=======
+>>>>>>> f241df9a5e14a9258f90a9dc5095e9bb1760d9d7
 /* iOS zooms into inputs under 16px; bigger tap targets on touch screens */
 @media (max-width: 640px) { .input { font-size: 16px; } }
 @media (pointer: coarse) { .btn { min-height: 44px; } }
